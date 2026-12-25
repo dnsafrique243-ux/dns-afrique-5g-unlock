@@ -1,0 +1,25 @@
+name: Construire l'application Windows
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: dtolnay/rust-toolchain@stable
+      - run: |
+          cd frontend
+          npm install
+          npm run build
+      - run: |
+          mkdir -p desktop/src-tauri/resources/backend
+          cp -r backend/app desktop/src-tauri/resources/backend/
+          cp backend/requirements.txt desktop/src-tauri/resources/backend/
+      - uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dns-afrique-5g-unlock-windows
+          path: desktop/src-tauri/target/release/bundle/msi/*.msi

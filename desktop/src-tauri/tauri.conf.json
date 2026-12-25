@@ -1,0 +1,17 @@
+{
+  "build": { "distDir": "../../frontend/dist", "devPath": "../../frontend/dist" },
+  "package": { "productName": "DNS AFRIQUE 5G UNLOCK", "version": "0.1.0" },
+  "tauri": {
+    "bundle": {
+      "active": true,
+      "identifier": "com.dnsafrique.unlock",
+      "targets": ["msi"],
+      "icon": ["icons/icon.ico"]
+    },
+    "windows": [
+      { "title": "DNS AFRIQUE 5G UNLOCK", "width": 1100, "height": 800, "url": "http://127.0.0.1:8000" }
+    ],
+    "security": { "csp": null },
+    "allowlist": { "shell": { "open": false } }
+  }
+}
